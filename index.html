@@ -50,6 +50,7 @@ h2 em{font-style:normal;display:inline-block;background:var(--sun);padding:0 .25
 .role{font:400 clamp(1.9rem,3.6vw,2.7rem)/1.2 var(--d);min-height:2.4em}.role i{display:inline-block;width:3px;height:1em;background:var(--coral);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 .lead{max-width:56ch;margin-top:.6rem;font-size:1.15rem}
+.more{display:none}
 #vis{display:block;width:100%;max-width:520px;height:64px;margin-top:1.4rem}
 #hint{font-size:.88rem;opacity:.7;margin-top:.3rem;min-height:1.4em}
 .pw{position:relative;justify-self:center;width:min(100%,320px);aspect-ratio:4/5;touch-action:none;cursor:grab;transform:rotate(4deg);transition:transform .3s}
@@ -103,7 +104,7 @@ h2 em{font-style:normal;display:inline-block;background:var(--sun);padding:0 .25
 @keyframes mq{to{transform:translateX(-50%)}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
-.chip{padding:.35rem 1rem;border:2px solid var(--ink);border-radius:99px;background:var(--w);font-weight:600;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.chip{color:var(--ink);padding:.35rem 1rem;border:2px solid var(--ink);border-radius:99px;background:var(--w);font-weight:600;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 .chip:hover{transform:translateY(-6px) rotate(var(--r,-4deg));background:var(--sun)}
 .lang div{display:flex;justify-content:space-between;font-weight:600;margin-top:.8rem}
 .mt{height:14px;border:2px solid var(--ink);border-radius:99px;background:var(--w);overflow:hidden}
@@ -143,6 +144,97 @@ h2{margin-bottom:1.6rem}
 .cta{padding:2.6rem 0 .6rem}.cta .btns{grid-template-columns:1fr}.cta .btns .btn:last-child{grid-column:auto}
 footer{padding:1rem 4vw}
 }
+
+/* ===== MOBILE POLISH ===== */
+@media(max-width:860px){
+:root{--gut:1.15rem}
+html{-webkit-text-size-adjust:100%}
+body{font-size:1rem;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.wrap{width:auto;margin-inline:var(--gut)}
+section{padding:3.2rem 0 1rem}
+h2{font-size:clamp(2.1rem,9.5vw,2.7rem);margin-bottom:1.4rem}
+
+/* nav bawah */
+nav{background:#ffffffee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);width:min(calc(100vw - 2rem),420px);box-shadow:3px 3px 0 var(--ink)}
+nav a{min-height:52px;justify-content:center;gap:1px;transition:background .2s,transform .2s}
+nav a.act{background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+nav a:active{transform:scale(.94)}
+
+/* hero: foto > nama > peran > intro > aksi */
+#home{padding:max(1.4rem,env(safe-area-inset-top)) 0 1.4rem}
+.hero{gap:1.1rem}
+.hero>div:first-child{display:flex;flex-direction:column}
+.pw{width:min(52%,205px);aspect-ratio:4/5;transform:rotate(3deg);margin:.3rem auto 2.3rem;border-radius:28px}
+.pw .fr{border-radius:24px;box-shadow:5px 5px 0 var(--ink)}
+.s1{left:-22px}.s2{right:-20px}.s3{left:-14px}.s4{right:-10px}
+.hi{order:1;text-align:center;font-size:1.08rem}
+#nm{order:2;height:clamp(105px,31vw,145px);margin:.5rem 0 .1rem}
+.role{order:3;text-align:center;font-size:clamp(1.25rem,5.6vw,1.6rem);min-height:2.5em;display:block}
+.lead{order:4;font-size:1rem;line-height:1.6;margin-top:.4rem;max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.lead.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.more{order:5;display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;margin-top:.15rem;padding:0 .2rem;background:none;border:0;font:700 .92rem var(--b);color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.btns{order:6;margin-top:.9rem;gap:.75rem}
+.btns .btn:last-child{order:-1}
+.btn{font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+.btn.c{color:var(--ink)}
+#vis{order:7;max-width:none;height:44px;margin-top:1.4rem}
+#hint{order:8;text-align:center;font-size:.84rem;margin-top:.2rem}
+
+/* education */
+.tl{gap:1.2rem}
+.tl article{border-radius:18px}
+.tl time{font-size:.8rem}
+.tl p{font-size:.97rem;line-height:1.55}
+
+/* experience */
+.bento{gap:1rem}
+.card{border-radius:22px;box-shadow:4px 4px 0 var(--ink)}
+.card p{font-size:.97rem;line-height:1.55}
+.c5{color:var(--ink)}
+.card .e{top:.9rem;right:.9rem;font-size:1.9rem}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:1.3rem;margin-top:2.2rem}
+.gh:has(+.gal)::after{content:"geser ›";font:700 .74rem var(--b);padding:.12rem .65rem;border:2px solid var(--ink);border-radius:99px;background:var(--w);white-space:nowrap}
+
+/* galeri = carousel geser samping */
+.gal{flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:.85rem;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);margin:.5rem calc(var(--gut)*-1) 0;padding:.4rem var(--gut) 1rem;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure,.gal figure.rv{flex:0 0 auto;height:clamp(230px,68vw,300px);aspect-ratio:var(--a);max-width:84vw;scroll-snap-align:start;opacity:1;transform:none;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.gal img{width:100%;height:100%;object-fit:cover}
+
+/* short movies */
+.films{gap:.85rem;margin-top:.9rem}
+.film{border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.film div.t{font-size:.95rem}
+
+/* lightbox */
+#lb{padding:1rem}
+#lb img{max-height:82vh;width:auto;object-fit:contain}
+#lb::after{content:"✕";position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--w);border:2px solid var(--ink);font-weight:700;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+
+/* skills */
+.mq{margin-bottom:1.3rem;padding:.55rem 0}
+.two{gap:1rem}
+.chip{font-size:.92rem;padding:.3rem .85rem}
+
+/* contact */
+.cta{padding:2.4rem 0 .4rem}
+.cta h2{font-size:clamp(2.6rem,13vw,3.6rem);margin-bottom:1.3rem}
+.cta .btns{gap:.8rem}
+.cta .btns .btn:last-child{order:0}
+footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
+}
+/* layar sentuh: matikan efek hover yang "nyangkut" */
+@media(hover:none) and (max-width:860px){
+.card:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.card:hover .e{transform:none}
+.tl article:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.film:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.film:hover .th b{transform:none}
+.gal figure:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.chip:hover{transform:none;background:var(--w)}
+.card:active,.film:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.gal figure:active{transform:scale(.98)}
+}
 @media(max-width:380px){.btns{grid-template-columns:1fr}.btns .btn:last-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.mt i{width:var(--w)}#pre{display:none}}
 </style>
@@ -164,6 +256,7 @@ footer{padding:1rem 4vw}
 <canvas id="nm" aria-label="Barra, partikel warna-warni yang bisa kamu dorong dengan kursor"></canvas>
 <p class="role" id="role"></p>
 <p class="lead">Driven by technology and critical thinking, I am a <b>Digital Forensic Enthusiast</b> and skilled public speaker who excels at communication, leadership, and media design. From winning district-level awards in speech and science olympiads to managing operations as Student Council Secretary, I bring a versatile, high-performing mindset to cybersecurity and digital investigation.</p>
+<button class="more" id="more" type="button" aria-expanded="false">Baca selengkapnya ▾</button>
 <canvas id="vis" aria-hidden="true"></canvas>
 <p id="hint">Dorong hurufnya, klik untuk konfeti, atau coba bicara ke mic.</p>
 <div class="btns"><button class="btn s" id="party">Klik aku 🎉</button><button class="btn v" id="mic">Coba suaraku 🎤</button><a class="btn c" href="mailto:rraspeaksio@gmail.com">Email aku ✉️</a></div>
@@ -321,6 +414,7 @@ if(!rm||an)requestAnimationFrame(vd)}vd();
 $('#mic').onclick=function(){var b=this;if(an){return location.reload()}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){hint.textContent='Browser ini belum mendukung mic.';return}
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var ac=new(window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=128;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);b.textContent='Matikan mic ⏹';hint.textContent='Bicara atau bertepuk tangan, makin keras makin banyak konfeti! (suara tidak direkam)';if(rm)vd()}).catch(function(){hint.textContent='Mic tidak diizinkan. Tidak apa-apa, tombol lain tetap seru kok!'})};
+var mo=$('#more'),ld=$('.lead');mo.onclick=function(){var o=ld.classList.toggle('open');mo.setAttribute('aria-expanded',o);mo.textContent=o?'Tutup ▴':'Baca selengkapnya ▾'};
 /* ---------- easter egg: ketik "barra" ---------- */
 var buf='';addEventListener('keydown',function(e){buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==='barra'){for(var i=0;i<6;i++)setTimeout(function(){boom(Math.random()*innerWidth,innerHeight*.3,80,12)},i*180)}});
 })();
