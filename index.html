@@ -78,6 +78,26 @@ h2 em{font-style:normal;display:inline-block;background:var(--sun);padding:0 .25
 .card .e{position:absolute;right:1rem;top:.6rem;font-size:2.6rem;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
 .card:hover .e{transform:scale(1.4) rotate(-14deg)}
 .c1{grid-column:span 4;grid-row:span 2;--c:var(--sun);--r:-1deg}.c2{grid-column:span 2;--c:var(--mint);--r:1.5deg}.c3{grid-column:span 2;--c:var(--w);--r:-1.5deg}.c4{grid-column:span 3;--c:var(--ice);--r:1deg}.c5{grid-column:span 3;--c:var(--coral);--r:-1deg;color:var(--w)}
+.c6{grid-column:span 6;--c:var(--vio);--r:-.8deg;color:var(--w)}.c6 p{max-width:80ch}
+/* projects dashboard */
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.6rem}
+.stat{background:var(--c);border:2px solid var(--ink);border-radius:22px;padding:1rem 1.3rem;box-shadow:5px 5px 0 var(--ink)}
+.stat b{display:block;font:400 2.4rem/1.05 var(--d)}.stat span{font-weight:600;font-size:.9rem}
+.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.proj{display:flex;flex-direction:column;background:var(--w);border:2px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.proj:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.bw{display:block;background:var(--ink);border-bottom:2px solid var(--ink)}
+.bt{display:flex;align-items:center;gap:.4rem;padding:.55rem .85rem;color:var(--w);font-size:.74rem}
+.bt i{width:10px;height:10px;border-radius:50%;background:var(--coral)}.bt i:nth-child(2){background:var(--sun)}.bt i:nth-child(3){background:var(--mint)}
+.bt u{flex:1;min-width:0;margin-left:.5rem;padding:.05rem .8rem;border-radius:99px;background:#ffffff26;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--vio),var(--coral))}
+.pv>span{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem}
+.pv iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;background:var(--w);transform-origin:0 0;pointer-events:none}
+.pb{padding:1.3rem 1.5rem 1.6rem}
+.pb h3{font:400 1.5rem/1.2 var(--d);margin:.55rem 0 .35rem}
+.live{display:inline-block;margin-left:.4rem;font-weight:600;font-size:.8rem;padding:0 .7rem;border:2px solid var(--ink);border-radius:99px;background:var(--mint)}
+.live::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.35rem;border-radius:50%;background:var(--ink);animation:bl 1.2s steps(1) infinite}
+.pb .btn{margin-top:1rem}
 .c1 h3{font-size:2.3rem}
 .tg{display:inline-block;margin-top:.8rem;font-weight:600;font-size:.82rem;padding:.1rem .8rem;border:2px solid var(--ink);border-radius:99px;background:var(--w);color:var(--ink);animation:pu 1.8s ease-in-out infinite}
 @keyframes pu{50%{transform:scale(1.08) rotate(-2deg)}}
@@ -117,10 +137,10 @@ footer{text-align:center;padding:2rem 0 3rem;font-weight:600}
 @media(max-width:860px){
 html{scroll-padding-top:16px}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,440px);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:.3rem;overflow:visible;border-radius:28px}
+nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(94vw,440px);display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:.3rem;overflow:visible;border-radius:28px}
 nav a{display:flex;flex-direction:column;align-items:center;padding:.4rem 0;font-size:.68rem;line-height:1.2;border-radius:22px}
 nav a::before{font-size:1.3rem;line-height:1.3}
-nav a:nth-child(1)::before{content:"🏠"}nav a:nth-child(2)::before{content:"🎓"}nav a:nth-child(3)::before{content:"🏆"}nav a:nth-child(4)::before{content:"✨"}nav a:nth-child(5)::before{content:"💌"}
+nav a:nth-child(1)::before{content:"🏠"}nav a:nth-child(2)::before{content:"🎓"}nav a:nth-child(3)::before{content:"🏆"}nav a:nth-child(4)::before{content:"💻"}nav a:nth-child(5)::before{content:"✨"}nav a:nth-child(6)::before{content:"💌"}
 section{padding:3.4rem 0 1.4rem}
 h2{margin-bottom:1.6rem}
 #home{min-height:auto;padding:max(1.6rem,env(safe-area-inset-top)) 0 1rem}
@@ -135,7 +155,7 @@ h2{margin-bottom:1.6rem}
 .blob{filter:blur(40px);animation:none}.b3{display:none}
 .tl{margin-left:.9rem;padding-left:1.7rem}.tl article{padding:1rem 1.1rem;box-shadow:4px 4px 0 var(--ink)}.tl article::before{left:calc(-1.7rem - 8px)}#trv{left:-15px;font-size:1.8rem}.tl h3{font-size:1.25rem}
 .bento{gap:1.1rem}.card{padding:1.3rem;box-shadow:5px 5px 0 var(--ink)}.card h3{font-size:1.3rem;padding-right:2.6rem}.c1 h3{font-size:1.7rem}.card .e{font-size:2rem}
-.c1,.c2,.c3,.c4,.c5{grid-column:span 6;grid-row:auto}
+.c1,.c2,.c3,.c4,.c5,.c6{grid-column:span 6;grid-row:auto}.dash{grid-template-columns:1fr 1fr;gap:.9rem}.stat:last-child{grid-column:span 2}.stat{box-shadow:4px 4px 0 var(--ink)}.stat b{font-size:2rem}.pj{grid-template-columns:1fr;gap:1.2rem}.proj{box-shadow:5px 5px 0 var(--ink)}.pb{padding:1.1rem 1.2rem 1.3rem}.pb .btn{display:block}
 .two{grid-template-columns:1fr}
 .gh{font-size:1.4rem;margin-top:2rem}
 .gal{gap:.9rem}.gal figure{flex:var(--a) 1 calc(var(--a)*220px);box-shadow:4px 4px 0 var(--ink)}
@@ -198,6 +218,7 @@ nav a:active{transform:scale(.94)}
 /* galeri = carousel geser samping */
 .gal{flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:.85rem;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);margin:.5rem calc(var(--gut)*-1) 0;padding:.4rem var(--gut) 1rem;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
+.gh.ns:has(+.gal)::after{content:none}
 .gal figure,.gal figure.rv{flex:0 0 auto;height:clamp(230px,68vw,300px);aspect-ratio:var(--a);max-width:84vw;scroll-snap-align:start;opacity:1;transform:none;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
 .gal img{width:100%;height:100%;object-fit:cover}
 
@@ -225,7 +246,7 @@ footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
 }
 /* layar sentuh: matikan efek hover yang "nyangkut" */
 @media(hover:none) and (max-width:860px){
-.card:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.card:hover,.proj:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
 .card:hover .e{transform:none}
 .tl article:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
 .film:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
@@ -244,7 +265,7 @@ footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bar"></div>
 <div id="lb" role="dialog" aria-label="Pratinjau gambar"><img alt=""></div>
-<nav aria-label="Navigasi utama"><a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#connect">Contact</a></nav>
+<nav aria-label="Navigasi utama"><a href="#home">Home</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#connect">Contact</a></nav>
 
 <main>
 <section id="home">
@@ -261,7 +282,7 @@ footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
 <p id="hint">Dorong hurufnya, klik untuk konfeti, atau coba bicara ke mic.</p>
 <div class="btns"><button class="btn s" id="party">Klik aku 🎉</button><button class="btn v" id="mic">Coba suaraku 🎤</button><a class="btn c" href="mailto:rraspeaksio@gmail.com">Email aku ✉️</a></div>
 </div>
-<div class="pw" id="pw"><div class="fr"><img src="img/barra.jpg" alt="Barra Armansyah" style="object-position:center 30%" onerror="this.style.display='none'"></div><span class="st s1">🎤</span><span class="st s2">🔍</span><span class="st s3">🎬</span><span class="st s4">💻</span><span class="pt">seret aku!</span></div>
+<div class="pw" id="pw"><div class="fr"><img src="img/barra-hero.jpg" alt="Barra Armansyah" style="object-position:center 22%" onerror="this.style.display='none'"></div><span class="st s1">🎤</span><span class="st s2">🔍</span><span class="st s3">🎬</span><span class="st s4">💻</span><span class="pt">seret aku!</span></div>
 </div>
 </section>
 
@@ -281,6 +302,11 @@ footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
 <div class="card c3 rv"><span class="e">🏆</span><h3>Competitions &amp; Achievements</h3><p>Multi-award winner at the regency level in Speech, Debate, Poetry Reading, storytelling, and National Science &amp; Social Olympiads (OSN), with fluent bilingual public speaking in English and Indonesian.</p></div>
 <div class="card c4 rv"><span class="e">🎨</span><h3>Creative &amp; Media Projects</h3><p>Skilled in photo and video editing and graphic design, creating visual content and multimedia assets for various creative and promotional projects.</p></div>
 <div class="card c5 rv"><span class="e">🎬</span><h3>Actor &amp; Film Director</h3><p>Active in performing since childhood: acting in films, directing my own short movies, and training in acting class. Comfortable on stage and in front of the camera, with strong dramatic expression and character versatility.</p></div>
+<div class="card c6 rv"><span class="e">🧑‍🏫</span><h3>Teaching at SMK PGRI Telaga Sari</h3><p>Through IDN Boarding School, I teach at SMK PGRI Telaga Sari, introducing vocational high school students to web development, starting with the basic structure of an HTML page.</p></div>
+</div>
+<h3 class="gh ns rv">🧑‍🏫 Mengajar di SMK PGRI Telaga Sari</h3>
+<div class="gal">
+<figure class="rv" style="--a:1.333"><img src="img/mengajar-smk-telaga-sari.jpg" alt="Barra mengajar struktur dasar HTML kepada siswa SMK PGRI Telaga Sari" loading="lazy" onerror="this.style.display='none'"></figure>
 </div>
 <h3 class="gh rv">🎞️ Short Movies</h3>
 <div class="films"><a class="film rv" href="https://youtu.be/DJbu7IqUTUs" target="_blank" rel="noopener" aria-label="Tonton Short Movie 1 di YouTube"><div class="th"><img src="https://i.ytimg.com/vi/DJbu7IqUTUs/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><b>▶</b></div><div class="t">Short Movie 1<small>Tonton di YouTube ↗</small></div></a><a class="film rv" href="https://youtu.be/E5tZKCi8_Vo" target="_blank" rel="noopener" aria-label="Tonton Short Movie 2 di YouTube"><div class="th"><img src="https://i.ytimg.com/vi/E5tZKCi8_Vo/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><b>▶</b></div><div class="t">Short Movie 2<small>Tonton di YouTube ↗</small></div></a><a class="film rv" href="https://youtu.be/u7mGNSZ57xk" target="_blank" rel="noopener" aria-label="Tonton Short Movie 3 di YouTube"><div class="th"><img src="https://i.ytimg.com/vi/u7mGNSZ57xk/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><b>▶</b></div><div class="t">Short Movie 3<small>Tonton di YouTube ↗</small></div></a><a class="film rv" href="https://youtu.be/H5eUHsn58rA" target="_blank" rel="noopener" aria-label="Tonton Short Movie 4 di YouTube"><div class="th"><img src="https://i.ytimg.com/vi/H5eUHsn58rA/mqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><b>▶</b></div><div class="t">Short Movie 4<small>Tonton di YouTube ↗</small></div></a></div>
@@ -320,6 +346,21 @@ footer{font-size:.9rem;padding:1rem var(--gut) 1.4rem}
 <figure class="rv" style="--a:0.751"><img src="img/bts-klaper.jpg" alt="Barra dan kru dengan clapperboard" loading="lazy" onerror="this.style.display='none'"></figure>
 <figure class="rv" style="--a:0.753"><img src="img/bts-naskah.jpg" alt="Persiapan adegan film pendek" loading="lazy" onerror="this.style.display='none'"></figure>
 <figure class="rv" style="--a:1.777"><img src="img/tim-film.jpg" alt="Foto bersama kru film" loading="lazy" onerror="this.style.display='none'"></figure>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="rv">My <em>Projects</em></h2>
+<div class="dash">
+<div class="stat rv" style="--c:var(--sun)"><b>2</b><span>Projects completed</span></div>
+<div class="stat rv" style="--c:var(--mint)"><b>2 / 2</b><span>Live &amp; online</span></div>
+<div class="stat rv" style="--c:var(--ice)"><b>GitHub Pages</b><span>Hosted on</span></div>
+</div>
+<div class="pj">
+<article class="proj rv"><a class="bw" href="https://rraarmnsyh.github.io/e-commerce/" target="_blank" rel="noopener" aria-label="Buka website rra's shop"><div class="bt"><i></i><i></i><i></i><u>rraarmnsyh.github.io/e-commerce</u></div><div class="pv"><span aria-hidden="true">🛍️</span><iframe data-src="https://rraarmnsyh.github.io/e-commerce/" title="Pratinjau rra's shop" sandbox="allow-scripts allow-same-origin" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></a>
+<div class="pb"><span class="tg" style="margin:0;animation:none;background:var(--coral);color:var(--w)">E-COMMERCE</span><span class="live">Live</span><h3>rra's shop</h3><p>An e-commerce website with a soft, dreamy look: “Soft aesthetics for dreamy days”.</p><a class="btn s" href="https://rraarmnsyh.github.io/e-commerce/" target="_blank" rel="noopener">Kunjungi website ↗</a></div></article>
+<article class="proj rv"><a class="bw" href="https://rraarmnsyh.github.io/e-report/" target="_blank" rel="noopener" aria-label="Buka website Midnightiesn E-REPORT"><div class="bt"><i></i><i></i><i></i><u>rraarmnsyh.github.io/e-report</u></div><div class="pv"><span aria-hidden="true">📘</span><iframe data-src="https://rraarmnsyh.github.io/e-report/" title="Pratinjau Midnightiesn E-REPORT" sandbox="allow-scripts allow-same-origin" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></a>
+<div class="pb"><span class="tg" style="margin:0;animation:none;background:var(--vio);color:var(--w)">E-REPORT</span><span class="live">Live</span><h3>Midnightiesn E-REPORT</h3><p>An e-report website for Midnightiesn, published online and open for anyone to visit.</p><a class="btn s" href="https://rraarmnsyh.github.io/e-report/" target="_blank" rel="noopener">Kunjungi website ↗</a></div></article>
 </div>
 </div></section>
 
@@ -415,6 +456,9 @@ $('#mic').onclick=function(){var b=this;if(an){return location.reload()}
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){hint.textContent='Browser ini belum mendukung mic.';return}
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var ac=new(window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=128;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);b.textContent='Matikan mic ⏹';hint.textContent='Bicara atau bertepuk tangan, makin keras makin banyak konfeti! (suara tidak direkam)';if(rm)vd()}).catch(function(){hint.textContent='Mic tidak diizinkan. Tidak apa-apa, tombol lain tetap seru kok!'})};
 var mo=$('#more'),ld=$('.lead');mo.onclick=function(){var o=ld.classList.toggle('open');mo.setAttribute('aria-expanded',o);mo.textContent=o?'Tutup ▴':'Baca selengkapnya ▾'};
+/* ---------- project previews ---------- */
+var pvs=$$('.pv');function sc(){pvs.forEach(function(p){$('iframe',p).style.transform='scale('+p.clientWidth/1280+')'})}sc();addEventListener('resize',sc);
+var po=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var f=$('iframe',x.target);f.src=f.dataset.src;po.unobserve(x.target)}})},{rootMargin:'200px'});pvs.forEach(function(p){po.observe(p)});
 /* ---------- easter egg: ketik "barra" ---------- */
 var buf='';addEventListener('keydown',function(e){buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==='barra'){for(var i=0;i<6;i++)setTimeout(function(){boom(Math.random()*innerWidth,innerHeight*.3,80,12)},i*180)}});
 })();
